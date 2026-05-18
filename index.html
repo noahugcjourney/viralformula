@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Exact Viral Video Formula — Noah Brown</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #3a7d54;
+    --green-dark: #2d6344;
+    --green-light: #eaf3de;
+    --green-mid: #b8dfc8;
+    --white: #ffffff;
+    --off-white: #f7f9f7;
+    --text: #1a1a1a;
+    --muted: #6b7c74;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 24px;
+    max-width: 480px;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #e0ece5;
+  }
+
+  .hero {
+    background: var(--green);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--green-dark);
+    color: var(--green-mid);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2rem);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.35;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 span {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--green-dark);
+    border-radius: 100px;
+    padding: 6px 14px;
+    text-align: center;
+  }
+
+  .stat-pill strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .stat-pill span {
+    font-size: 10px;
+    color: var(--green-mid);
+    letter-spacing: 0.04em;
+  }
+
+  .body {
+    padding: 2rem;
+  }
+
+  .what-you-get {
+    margin-bottom: 1.8rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.8rem;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .item-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .item-dot svg {
+    width: 11px;
+    height: 11px;
+    stroke: var(--green);
+    stroke-width: 2.5;
+    fill: none;
+  }
+
+  .item p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid #dde8e2;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--off-white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus {
+    border-color: var(--green);
+    background: var(--white);
+  }
+
+  input::placeholder {
+    color: #a0b0a8;
+  }
+
+  button {
+    width: 100%;
+    padding: 15px;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 4px;
+  }
+
+  button:hover { background: var(--green-dark); }
+  button:active { transform: scale(0.98); }
+  button:disabled { opacity: 0.7; cursor: not-allowed; }
+
+  .disclaimer {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  .success {
+    display: none;
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .success-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--green);
+    stroke-width: 2.5;
+    fill: none;
+  }
+
+  .success h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .success p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
+  .download-btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .download-btn:hover { background: var(--green-dark); }
+
+  .footer {
+    text-align: center;
+    padding: 1.2rem;
+    border-top: 1px solid #eef3f0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card { animation: fadeIn 0.4s ease both; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="hero">
+    <div class="badge">Free Guide</div>
+    <h1>My Exact <span>Viral Video</span> Formula</h1>
+    <p>The hooks and structures behind 5 real videos — including a 3.1M and 2.1M view reel — broken down line by line.</p>
+    <div class="stats">
+      <div class="stat-pill">
+        <strong>20M+</strong>
+        <span>Total views</span>
+      </div>
+      <div class="stat-pill">
+        <strong>5 videos</strong>
+        <span>Broken down</span>
+      </div>
+      <div class="stat-pill">
+        <strong>100% free</strong>
+        <span>No catch</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="what-you-get">
+      <p class="section-label">What's inside</p>
+      <div class="item">
+        <div class="item-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>Why leading with a specific outcome gets more clicks than describing the video</p>
+      </div>
+      <div class="item">
+        <div class="item-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>The "purple cow effect" and how to make your hook visually stand out</p>
+      </div>
+      <div class="item">
+        <div class="item-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>The comment CTA trick that turned one video into a viral loop</p>
+      </div>
+      <div class="item">
+        <div class="item-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>How to use ragebait and the 180° structure to flood your comments</p>
+      </div>
+    </div>
+
+    <p class="section-label">Grab it free</p>
+
+    <div id="form-wrap">
+      <div class="form-group">
+        <input type="text" id="name" placeholder="Your first name" autocomplete="given-name" />
+      </div>
+      <div class="form-group">
+        <input type="email" id="email" placeholder="Your email address" autocomplete="email" />
+      </div>
+      <button id="submit-btn" onclick="handleSubmit()">Steal the Formula →</button>
+      <p class="disclaimer">No spam. Just the guide. Unsubscribe anytime.</p>
+    </div>
+
+    <div class="success" id="success">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></svg>
+      </div>
+      <h3>You're in. Here's your guide.</h3>
+      <p>Click below to download the formula. Go test it on your next video.</p>
+      <a class="download-btn" href="https://drive.google.com/file/d/1HOD3djH-roP43GjL4Uw3NGdcKXBtrFh9/view?usp=sharing" target="_blank">Download the PDF →</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    Made by <a href="https://instagram.com/noahugcjourney" target="_blank">@noahugcjourney</a> · 18 y/o from Indiana
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgajotbXWHr7TkBc0lrX0Jvicl1tk93RZBPHZyx4kMRdC2nRWc-7Z6CpuKYxZDfSzR/exec';
+
+  async function handleSubmit() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const btn = document.getElementById('submit-btn');
+
+    if (!name) { alert('Enter your first name!'); return; }
+    if (!email || !email.includes('@')) { alert('Enter a valid email!'); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, date: new Date().toISOString() })
+      });
+    } catch (e) {}
+
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
